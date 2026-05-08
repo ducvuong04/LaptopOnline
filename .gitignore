@@ -1,0 +1,15 @@
+# Dependencies
+/vendor/
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Project specific
+/upload/
+*.log

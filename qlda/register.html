@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký tài khoản</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #7F7FD5, #86A8E7, #91EAE4);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .register-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            width: 380px;
+            padding: 30px;
+        }
+        .register-container h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .form-control {
+            height: 45px;
+            border-radius: 8px;
+        }
+        button {
+            border-radius: 8px;
+        }
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+        }
+        .login-link a {
+            text-decoration: none;
+            color: #007bff;
+        }
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="register-container">
+    <h3><i class="fa fa-user-plus"></i> Đăng ký</h3>
+    <form id="registerForm">
+        <div class="mb-3">
+            <label for="fullname" class="form-label">Họ và tên</label>
+            <input type="text" class="form-control" id="fullname" placeholder="Nhập họ và tên" required>
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Email đăng ký</label>
+            <input type="email" class="form-control" id="email" placeholder="Nhập email" required>
+        </div>
+        <div class="mb-3">
+            <label for="username" class="form-label">Tên đăng nhập</label>
+            <input type="text" class="form-control" id="username" placeholder="Nhập tên đăng nhập" required>
+        </div>
+        <div class="mb-3">
+            <label for="password" class="form-label">Mật khẩu</label>
+            <input type="password" class="form-control" id="password" placeholder="Nhập mật khẩu" required>
+        </div>
+        <div class="mb-3">
+            <label for="confirmPassword" class="form-label">Nhập lại mật khẩu</label>
+            <input type="password" class="form-control" id="confirmPassword" placeholder="Nhập lại mật khẩu" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Tạo tài khoản</button>
+    </form>
+    <div class="login-link">
+        <p>Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+    $("#registerForm").on("submit", function(e){
+        e.preventDefault();
+        let pass = $("#password").val();
+        let confirmPass = $("#confirmPassword").val();
+
+        if(pass !== confirmPass){
+            alert("Mật khẩu xác nhận không khớp!");
+            return;
+        }
+
+        alert("Đăng ký thành công (demo). Có thể gửi API ở đây!");
+    });
+</script>
+</body>
+</html>

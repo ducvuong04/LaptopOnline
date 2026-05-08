@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập — Ứng dụng</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- jQuery (sử dụng trong phần script) -->
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+  <style>
+    :root{
+      --accent: #6f42c1; /* tím chủ đạo */
+      --accent-2: #5b21b6;
+      --muted: #6c757d;
+      --card-radius: 18px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    html,body{
+      height:100%;
+      background: radial-gradient(1200px 600px at 10% 10%, #f3e8ff 0%, rgba(111,66,193,0.05) 20%),
+                  linear-gradient(120deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .login-wrapper{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:3rem 1rem;
+    }
+
+    .card-auth{
+      border-radius:var(--card-radius);
+      max-width:980px;
+      width:100%;
+      overflow:hidden;
+      box-shadow: 0 8px 30px rgba(31,41,55,0.08);
+      border: none;
+    }
+
+    /* left side illustration */
+    .auth-figure{
+      background: linear-gradient(180deg, rgba(111,66,193,0.08), rgba(91,33,182,0.03));
+      padding:2.5rem;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100%;
+    }
+
+    .brand-logo{
+      width:120px;
+      height:120px;
+      border-radius:22px;
+      background: linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-weight:700;
+      font-size:22px;
+      box-shadow: 0 6px 18px rgba(91,33,182,0.18);
+    }
+
+    .auth-info h4{
+      font-weight:700;
+      margin-bottom:.25rem;
+    }
+    .auth-info p{ color:var(--muted); margin-bottom:0 }
+
+    .form-card{
+      padding:2rem;
+      background:linear-gradient(180deg,#fff,#fbfbff);
+    }
+
+    .form-control:focus{
+      box-shadow: 0 0 0 0.15rem rgba(111,66,193,0.12);
+      border-color: var(--accent-2);
+    }
+
+    .btn-accent{
+      background: linear-gradient(90deg,var(--accent),var(--accent-2));
+      border: none;
+      box-shadow: 0 8px 18px rgba(111,66,193,0.12);
+    }
+
+    .divider {height:1px;background:#eef2ff;margin:1.25rem 0}
+
+    .small-note{font-size:.9rem;color:var(--muted)}
+
+    /* responsive tweaks */
+    @media (max-width: 768px){
+      .auth-figure{display:none}
+      .card-auth{border-radius:12px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-wrapper">
+    <div class="card card-auth d-flex flex-row">
+
+      <!-- LEFT ILLUSTRATION / BRAND (hidden on small screens) -->
+      <div class="col-lg-5 auth-figure d-none d-lg-flex flex-column text-center">
+        <div>
+          <div class="brand-logo mx-auto mb-3">APP</div>
+          <div class="auth-info">
+            <h4>Chào mừng trở lại!</h4>
+            <p>Đăng nhập để tiếp tục trải nghiệm giao diện đẹp, an toàn và nhanh chóng.</p>
+          </div>
+        </div>
+
+        <!-- optional illustration SVG -->
+        <div class="mt-4" style="opacity:.95;">
+          <!-- a simple decorative SVG -->
+          <svg width="220" height="140" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="20" width="80" height="60" rx="12" fill="#efe7ff"/>
+            <rect x="130" y="40" width="70" height="50" rx="10" fill="#f6f2ff"/>
+            <circle cx="120" cy="95" r="28" fill="#efe7ff"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- RIGHT: FORM -->
+      <div class="col-lg-7 form-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h5 class="mb-0">Đăng nhập tài khoản</h5>
+            <small class="small-note">Đăng nhập bằng email hoặc tên người dùng của bạn</small>
+          </div>
+          <div class="register-link">
+    <p>Chưa có tài khoản? <a href="register.html">Đăng ký ngay</a></p>
+</div>
+
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="mb-3">
+            <label for="username" class="form-label">Email hoặc Tên người dùng</label>
+            <input type="text" class="form-control" id="username" name="username" placeholder="vd: ty.le@example.com" required aria-describedby="usernameHelp">
+            <div id="usernameHelp" class="form-text">Chúng tôi sẽ không chia sẻ thông tin của bạn.</div>
+            <div class="invalid-feedback">Vui lòng nhập email hoặc tên người dùng.</div>
+          </div>
+
+          <div class="mb-3 position-relative">
+            <label for="password" class="form-label">Mật khẩu</label>
+            <div class="input-group">
+              <input type="password" class="form-control" id="password" name="password" placeholder="Mật khẩu" required aria-describedby="showPasswordBtn">
+              <button class="btn btn-outline-secondary" type="button" id="togglePassword" aria-label="Hiện/Ẩn mật khẩu"><span id="toggleIcon">Hiện</span></button>
+              <div class="invalid-feedback">Vui lòng nhập mật khẩu.</div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" value="1" id="remember" name="remember">
+              <label class="form-check-label" for="remember">Ghi nhớ đăng nhập</label>
+            </div>
+            <div>
+              <a href="#" class="small-note">Quên mật khẩu?</a>
+            </div>
+          </div>
+
+          <div class="d-grid mb-3">
+            <button type="submit" class="btn btn-accent btn-lg text-white">Đăng nhập</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="text-center small-note">Hoặc đăng nhập bằng</div>
+          <div class="d-flex gap-2 justify-content-center mt-3">
+            <button type="button" class="btn btn-outline-secondary btn-sm">Google</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm">Facebook</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm">Apple</button>
+          </div>
+
+          <p class="text-center mt-3 small-note">Bằng việc đăng nhập bạn đồng ý với <a href="#">Điều khoản</a> và <a href="#">Chính sách bảo mật</a>.</p>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS (popper included) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    $(function(){
+      // Toggle show/hide password
+      $('#togglePassword').on('click', function(){
+        const pw = $('#password');
+        const type = pw.attr('type') === 'password' ? 'text' : 'password';
+        pw.attr('type', type);
+        $('#toggleIcon').text(type === 'password' ? 'Hiện' : 'Ẩn');
+        pw.focus();
+      });
+
+      // Simple client-side validation and fake submit
+      $('#loginForm').on('submit', function(e){
+        e.preventDefault();
+        // reset validation states
+        $(this).addClass('was-validated');
+
+        const username = $('#username').val().trim();
+        const password = $('#password').val().trim();
+
+        if (!username) { $('#username').addClass('is-invalid'); return; } else { $('#username').removeClass('is-invalid'); }
+        if (!password) { $('#password').addClass('is-invalid'); return; } else { $('#password').removeClass('is-invalid'); }
+
+        // show loading state
+        const btn = $(this).find('button[type=submit]');
+        btn.prop('disabled', true).text('Đang xử lý...');
+
+        // đây là ví dụ AJAX gọi tới API đăng nhập
+        // bạn thay URL bằng endpoint thật (ví dụ: /api/login.php)
+        setTimeout(function(){
+          // fake response
+          const ok = username.toLowerCase() === 'admin' && password === '123456';
+          if (ok) {
+            // redirect hoặc xử lý sau khi đăng nhập thành công
+            window.location.href = '/dashboard.html';
+          } else {
+            // hiển thị lỗi thân thiện
+            btn.prop('disabled', false).text('Đăng nhập');
+            $('<div class="alert alert-danger mt-3" role="alert">Tên đăng nhập hoặc mật khẩu không đúng.</div>').insertBefore('#loginForm');
+          }
+        }, 900);
+
+      });
+
+      // remove alert when inputs change
+      $('#username, #password').on('input', function(){ $('.alert').remove(); });
+    });
+  </script>
+</body>
+</html>
